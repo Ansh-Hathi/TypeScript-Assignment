@@ -44,7 +44,7 @@ function SignupPage() {
   };
 
   const validateForm = (): boolean => {
-    const newErrors: SignupFormErrors = {};
+    const newErrors:SignupFormErrors={}
 
     if (!formData.name.trim()) newErrors.name = 'Name is required';
 
@@ -66,8 +66,8 @@ function SignupPage() {
   };
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (!validateForm()) return;
+    e.preventDefault()
+    if(!validateForm) return;
 
     setIsLoading(true);
     setTimeout(() => {
@@ -77,7 +77,7 @@ function SignupPage() {
   };
 
   const getPasswordStrength = () => {
-    const { password } = formData;
+    const {password}=formData;
     if (!password) return { strength: 0, label: '', color: '' };
 
     let strength = 0;
